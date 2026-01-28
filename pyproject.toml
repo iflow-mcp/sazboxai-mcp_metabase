@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_sazboxai_metabase-mcp"
+version = "0.1.0"
+description = "A Model Control Protocol (MCP) server that enables AI assistants to interact with Metabase databases and actions"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "mcp>=1.2.0",
+    "httpx>=0.24.0",
+    "flask[async]>=3.1.0",
+    "python-dotenv>=0.19.0",
+    "cryptography>=41.0.0",
+]
+
+[project.scripts]
+metabase-mcp = "src.server.mcp_server:run_mcp_server"
+
+[tool.uv]
+dev-dependencies = []
